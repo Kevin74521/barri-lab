@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Barri Lab — Cacahuate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: oklch(0.965 0.012 78);
+    --paper-2: oklch(0.93 0.018 75);
+    --paper-3: oklch(0.88 0.022 72);
+    --ink: oklch(0.18 0.012 60);
+    --ink-2: oklch(0.36 0.012 60);
+    --ink-3: oklch(0.55 0.012 60);
+    --rule: oklch(0.78 0.015 70);
+    --clay: oklch(0.62 0.14 45);
+    --clay-deep: oklch(0.48 0.12 40);
+    --olive: oklch(0.52 0.06 130);
+    --sky: oklch(0.62 0.08 230);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--paper); color: var(--ink); }
+  body {
+    font-family: "Geist", system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  .serif { font-family: "Instrument Serif", serif; font-weight: 400; letter-spacing: -0.01em; }
+  .mono  { font-family: "Geist Mono", ui-monospace, monospace; font-size: 0.78em; letter-spacing: 0.02em; text-transform: uppercase; }
+  ::selection { background: var(--clay); color: var(--paper); }
+  a { color: inherit; }
+  /* Paper grain */
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 1; opacity: 0.4; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.15  0 0 0 0 0.12  0 0 0 0 0.08  0 0 0 0.06 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  #app { position: relative; z-index: 2; }
+
+  /* ─── Print ─── */
+  @page { size: A4 portrait; margin: 12mm 10mm; }
+  @media print {
+    html, body {
+      background: var(--paper) !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+      color-adjust: exact !important;
+    }
+    * {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    /* Hide sticky chrome */
+    [data-print-hide], .topbar-print-hide { display: none !important; }
+    /* Neutralise sticky positioning */
+    .topbar-print-hide, [style*="position: sticky"] { position: static !important; }
+    /* Kill blur/backdrop effects + paper grain (renders as dark wash in some printers) */
+    body::before { display: none !important; }
+    /* Sections: avoid splitting cards and let big sections start on new pages */
+    section {
+      padding: 32px 0 !important;
+      break-inside: avoid-page;
+    }
+    section + section { break-before: page; }
+    /* Don't let cards/rows split */
+    h1, h2, h3 { break-after: avoid; }
+    li, [class], a { break-inside: avoid; }
+    /* Shrink hero so it fits one page */
+    header h1 { font-size: 96px !important; line-height: 0.95 !important; }
+    /* Make sure links don't show URL suffixes */
+    a[href]::after { content: none !important; }
+    /* Container: tighten max width to A4 */
+    section > div, header > div { max-width: 100% !important; padding-left: 18mm !important; padding-right: 18mm !important; }
+    /* Prevent timeline track + counters from being awkward */
+    button { cursor: default !important; }
+  }
+</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div id="app"></div>
+  <script>window.__PRINT_MODE__ = true;</script>
+  <script type="text/babel" src="app.jsx"></script>
+  <script type="text/babel">
+    (async () => {
+      // Wait for fonts
+      if (document.fonts && document.fonts.ready) {
+        try { await document.fonts.ready; } catch (e) {}
+      }
+      // Wait for React mount
+      const start = Date.now();
+      while (!document.querySelector('#app section') && Date.now() - start < 8000) {
+        await new Promise(r => setTimeout(r, 100));
+      }
+      await new Promise(r => setTimeout(r, 600));
+      window.print();
+    })();
+  </script>
+</body>
+</html>
