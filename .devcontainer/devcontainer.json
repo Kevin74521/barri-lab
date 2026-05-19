@@ -1,0 +1,23 @@
+{
+  "name": "Barri Lab",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:20",
+  "forwardPorts": [5173],
+  "portsAttributes": {
+    "5173": {
+      "label": "Barri Lab site",
+      "onAutoForward": "openPreview"
+    }
+  },
+  "postCreateCommand": "npm install -g serve",
+  "postAttachCommand": {
+    "server": "serve . -l 5173"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "esbenp.prettier-vscode",
+        "dbaeumer.vscode-eslint"
+      ]
+    }
+  }
+}
