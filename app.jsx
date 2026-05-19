@@ -155,9 +155,9 @@ const SOSTENIBILITAT = [
    ────────────────────────────────────────────────────────────── */
 
 const Section = ({ id, eyebrow, n, children, style }) => (
-  <section id={id} style={{ padding: "100px 0", borderTop: "1px solid var(--rule)", ...style }}>
-    <div style={{ maxWidth: 1200, margin: "0 auto", padding: "0 48px" }}>
-      <div className="mono" style={{ color: "var(--ink-3)", marginBottom: 48, display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
+  <section id={id} className="sec" style={{ padding: "100px 0", borderTop: "1px solid var(--rule)", ...style }}>
+    <div className="sec-pad" style={{ maxWidth: 1200, margin: "0 auto", padding: "0 48px" }}>
+      <div className="mono eyebrow" style={{ color: "var(--ink-3)", marginBottom: 48, display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
         <span>{eyebrow}</span>
         <span style={{ fontVariantNumeric: "tabular-nums" }}>§ {n}</span>
       </div>
@@ -179,16 +179,16 @@ const TopBar = () => {
     backdropFilter: "blur(10px)", WebkitBackdropFilter: "blur(10px)",
     borderBottom: "1px solid var(--rule)",
   }}>
-    <div style={{
+    <div className="topbar-inner" style={{
       maxWidth: 1200, margin: "0 auto", padding: "14px 48px",
       display: "flex", alignItems: "center", justifyContent: "space-between",
       fontSize: 13,
     }}>
       <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
         <Logo />
-        <span className="mono" style={{ color: "var(--ink-3)" }}>Cacahuate · Repte 1</span>
+        <span className="mono nav-links" style={{ color: "var(--ink-3)" }}>Cacahuate · Repte 1</span>
       </div>
-      <nav style={{ display: "flex", gap: 28 }} className="mono">
+      <nav style={{ display: "flex", gap: 28 }} className="mono nav-links">
         <a href="#proposta" style={navStyle}>Proposta</a>
         <a href="#cicles" style={navStyle}>Cicles</a>
         <a href="#comercos" style={navStyle}>Comerços</a>
@@ -199,7 +199,7 @@ const TopBar = () => {
       <a href="Apuntar-se com a comerç.html" style={{
         textDecoration: "none", background: "var(--ink)", color: "var(--paper)",
         padding: "10px 18px", borderRadius: 999, fontSize: 12, letterSpacing: "0.04em",
-      }} className="mono">Posa-hi un comerç →</a>
+      }} className="mono topbar-cta">Posa-hi un comerç →</a>
     </div>
   </div>
   );
@@ -232,17 +232,17 @@ const Hero = () => {
   const word = words[t % words.length];
 
   return (
-    <header style={{ padding: "70px 0 110px", position: "relative", overflow: "hidden" }}>
-      <div style={{ maxWidth: 1200, margin: "0 auto", padding: "0 48px" }}>
+    <header className="hero-wrap" style={{ padding: "70px 0 110px", position: "relative", overflow: "hidden" }}>
+      <div className="sec-pad" style={{ maxWidth: 1200, margin: "0 auto", padding: "0 48px" }}>
         {/* Meta row */}
-        <div className="mono" style={{ display: "flex", justifyContent: "space-between", color: "var(--ink-3)", marginBottom: 64 }}>
+        <div className="mono hero-meta" style={{ display: "flex", justifyContent: "space-between", color: "var(--ink-3)", marginBottom: 64 }}>
           <span>Fitxa 3 · Proposta</span>
           <span>Sant Antoni, Barcelona</span>
           <span>Curs 2025–2026 · 2n Trimestre</span>
         </div>
 
         {/* Title */}
-        <h1 className="serif" style={{
+        <h1 className="serif hero-title" style={{
           fontSize: "clamp(72px, 11vw, 168px)",
           lineHeight: 0.92,
           margin: "0 0 24px",
@@ -250,7 +250,7 @@ const Hero = () => {
         }}>
           Barri Lab.
         </h1>
-        <p className="serif" style={{
+        <p className="serif hero-lead" style={{
           fontSize: "clamp(28px, 3.4vw, 46px)",
           lineHeight: 1.18, margin: "0 0 56px", maxWidth: 980,
           fontStyle: "italic", color: "var(--ink-2)",
@@ -268,7 +268,7 @@ const Hero = () => {
         </p>
 
         {/* Grid below title */}
-        <div style={{ display: "grid", gridTemplateColumns: "1.2fr 1fr 1fr", gap: 32, marginTop: 24 }}>
+        <div className="rg" style={{ display: "grid", gridTemplateColumns: "1.2fr 1fr 1fr", gap: 32, marginTop: 24 }}>
           <div>
             <div className="mono" style={{ color: "var(--ink-3)", marginBottom: 12 }}>El què</div>
             <p style={{ margin: 0, fontSize: 17 }}>
@@ -290,7 +290,7 @@ const Hero = () => {
         </div>
 
         {/* Bottom strip */}
-        <div style={{
+        <div className="hero-strip" style={{
           marginTop: 96, padding: "22px 0", borderTop: "1px solid var(--rule)", borderBottom: "1px solid var(--rule)",
           display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 32,
         }}>
@@ -317,9 +317,9 @@ const Hero = () => {
 
 const PerQue = () => (
   <Section id="proposta" eyebrow="Per què aquesta idea" n="01">
-    <div style={{ display: "grid", gridTemplateColumns: "1fr 1.4fr", gap: 80 }}>
+    <div className="rg" style={{ display: "grid", gridTemplateColumns: "1fr 1.4fr", gap: 80 }}>
       <div>
-        <h2 className="serif" style={{ fontSize: 56, lineHeight: 1.02, margin: "0 0 24px", letterSpacing: "-0.015em" }}>
+        <h2 className="serif h-big" style={{ fontSize: 56, lineHeight: 1.02, margin: "0 0 24px", letterSpacing: "-0.015em" }}>
           De cinc idees,<br/><em>una</em> que les compleix totes.
         </h2>
         <p style={{ color: "var(--ink-2)", maxWidth: 420 }}>
@@ -356,9 +356,9 @@ const Cicles = () => {
   const [open, setOpen] = useState(PRINT ? "__all__" : "adm");
   return (
     <Section id="cicles" eyebrow="Encàrrecs per cicle" n="02">
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1.3fr", gap: 80, alignItems: "start" }}>
+      <div className="rg" style={{ display: "grid", gridTemplateColumns: "1fr 1.3fr", gap: 80, alignItems: "start" }}>
         <div>
-          <h2 className="serif" style={{ fontSize: 56, lineHeight: 1.02, margin: "0 0 20px" }}>
+          <h2 className="serif h-big" style={{ fontSize: 56, lineHeight: 1.02, margin: "0 0 20px" }}>
             Una miniagència<br/>per a cada comerç.
           </h2>
           <p style={{ color: "var(--ink-2)", maxWidth: 380, marginBottom: 28 }}>
@@ -466,8 +466,8 @@ const Cicles = () => {
 
 const ComercosTipus = () => (
   <Section id="comercos" eyebrow="Quatre comerços, com seria a la pràctica" n="03">
-    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 64, marginBottom: 56, alignItems: "end" }}>
-      <h2 className="serif" style={{ fontSize: 64, lineHeight: 1.02, margin: 0, letterSpacing: "-0.015em" }}>
+    <div className="rg" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 64, marginBottom: 56, alignItems: "end" }}>
+      <h2 className="serif h-big" style={{ fontSize: 64, lineHeight: 1.02, margin: 0, letterSpacing: "-0.015em" }}>
         Si fos un forn.<br/>Si fos un bar.
       </h2>
       <p style={{ color: "var(--ink-2)", fontSize: 18, margin: 0, maxWidth: 520 }}>
@@ -475,9 +475,9 @@ const ComercosTipus = () => (
       </p>
     </div>
 
-    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 0, borderTop: "1px solid var(--rule)", borderLeft: "1px solid var(--rule)" }}>
+    <div className="rg" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 0, borderTop: "1px solid var(--rule)", borderLeft: "1px solid var(--rule)" }}>
       {COMERCOS_TIPUS.map((c, i) => (
-        <article key={c.code} style={{
+        <article key={c.code} className="comerc-card" style={{
           padding: "36px 36px 32px",
           borderRight: "1px solid var(--rule)",
           borderBottom: "1px solid var(--rule)",
@@ -549,7 +549,7 @@ const Fases = () => {
   const [active, setActive] = useState(1);
   return (
     <Section id="fases" eyebrow="Prototip · 2n trimestre · 12 setmanes" n="04">
-      <h2 className="serif" style={{ fontSize: 64, lineHeight: 1.02, margin: "0 0 12px", letterSpacing: "-0.015em" }}>
+      <h2 className="serif h-big" style={{ fontSize: 64, lineHeight: 1.02, margin: "0 0 12px", letterSpacing: "-0.015em" }}>
         Vuit fases,<br/>una sola botiga al final.
       </h2>
       <p style={{ color: "var(--ink-2)", maxWidth: 640, marginBottom: 64, fontSize: 18 }}>
@@ -557,7 +557,7 @@ const Fases = () => {
       </p>
 
       {/* Timeline rail */}
-      <div style={{ position: "relative", marginBottom: 56 }}>
+      <div className="fases-rail" style={{ position: "relative", marginBottom: 56 }}>
         <div style={{ height: 1, background: "var(--rule)", position: "absolute", top: 16, left: 0, right: 0 }} />
         <div style={{
           height: 3, background: "var(--clay)", position: "absolute", top: 15, left: 0,
@@ -608,13 +608,24 @@ const Fases = () => {
           ))}
         </div>
       ) : (
-      <div style={{
+      <>
+      {/* Mobile-only stacked fases (hidden ≥720px) */}
+      <div className="fases-stack" style={{ display: "none" }}>
+        {FASES.map((f, i) => (
+          <div key={f.id} className="fases-stack-item">
+            <div className="mono" style={{ color: "var(--clay)", fontSize: 11 }}>{f.label} · {f.weeks}</div>
+            <div className="serif" style={{ fontSize: 22, lineHeight: 1.15, marginTop: 4, marginBottom: 6 }}>{f.title}</div>
+            <div style={{ color: "var(--ink-2)", fontSize: 14 }}>{f.body}</div>
+          </div>
+        ))}
+      </div>
+      <div className="fases-detail" style={{
         background: "var(--paper-2)", padding: "48px 56px", borderRadius: 4,
         display: "grid", gridTemplateColumns: "auto 1fr auto", gap: 56, alignItems: "start",
       }} key={active}>
         <div>
           <div className="mono" style={{ color: "var(--clay)" }}>{FASES[active].label}</div>
-          <div className="serif" style={{ fontSize: 96, lineHeight: 0.9, marginTop: 8 }}>{active}</div>
+          <div className="serif" data-big="true" style={{ fontSize: 96, lineHeight: 0.9, marginTop: 8 }}>{active}</div>
         </div>
         <div>
           <h3 className="serif" style={{ fontSize: 40, margin: "0 0 12px", lineHeight: 1.1 }}>{FASES[active].title}</h3>
@@ -625,10 +636,11 @@ const Fases = () => {
           <div className="serif" style={{ fontSize: 44, lineHeight: 1 }}>{FASES[active].weeks}</div>
         </div>
       </div>
+      </>
       )}
 
       {!PRINT && (
-      <div style={{ marginTop: 24, display: "flex", justifyContent: "space-between", color: "var(--ink-3)" }} className="mono">
+      <div style={{ marginTop: 24, display: "flex", justifyContent: "space-between", color: "var(--ink-3)" }} className="mono fases-hint">
         <span>Clica una fase per veure el detall</span>
         <span>{active+1} / {FASES.length}</span>
       </div>
@@ -651,10 +663,10 @@ const Usuaris = () => {
   ];
   return (
     <Section id="usuaris" eyebrow="Qui hi participa" n="05">
-      <h2 className="serif" style={{ fontSize: 56, lineHeight: 1.02, margin: "0 0 56px" }}>
+      <h2 className="serif h-big" style={{ fontSize: 56, lineHeight: 1.02, margin: "0 0 56px" }}>
         Cinc rols,<br/>cap d'ells és el de sempre.
       </h2>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: 0, borderTop: "1px solid var(--rule)" }}>
+      <div className="rg usuaris-grid" style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: 0, borderTop: "1px solid var(--rule)" }}>
         {roles.map((r, i) => (
           <div key={i} style={{
             padding: "32px 24px 32px 0", borderRight: i < roles.length - 1 ? "1px solid var(--rule)" : "none",
@@ -676,9 +688,9 @@ const Usuaris = () => {
 
 const Gamificacio = () => (
   <Section id="gamificacio" eyebrow="Punts Barri Lab" n="06" style={{ background: "var(--ink)", color: "var(--paper)" }}>
-    <div style={{ display: "grid", gridTemplateColumns: "1.3fr 1fr", gap: 80 }}>
+    <div className="rg" style={{ display: "grid", gridTemplateColumns: "1.3fr 1fr", gap: 80 }}>
       <div>
-        <h2 className="serif" style={{ fontSize: 72, lineHeight: 0.98, margin: "0 0 28px", letterSpacing: "-0.015em" }}>
+        <h2 className="serif h-big" style={{ fontSize: 72, lineHeight: 0.98, margin: "0 0 28px", letterSpacing: "-0.015em" }}>
           La part feixuga<br/>també compta.
         </h2>
         <p style={{ fontSize: 18, color: "oklch(0.78 0.012 70)", maxWidth: 520, marginBottom: 32 }}>
@@ -751,8 +763,8 @@ const Counter = ({ to, decimals = 0, prefix = "", suffix = "" }) => {
 
 const Indicadors = () => (
   <Section id="indicadors" eyebrow="Com sabrem si funciona" n="07">
-    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 64, marginBottom: 64 }}>
-      <h2 className="serif" style={{ fontSize: 64, lineHeight: 1.02, margin: 0, letterSpacing: "-0.015em" }}>
+    <div className="rg" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 64, marginBottom: 64 }}>
+      <h2 className="serif h-big" style={{ fontSize: 64, lineHeight: 1.02, margin: 0, letterSpacing: "-0.015em" }}>
         Cinc indicadors.<br/>Cap d'ells és la nota.
       </h2>
       <p style={{ color: "var(--ink-2)", fontSize: 18, alignSelf: "end" }}>
@@ -760,7 +772,7 @@ const Indicadors = () => (
       </p>
     </div>
 
-    <div style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: 24 }}>
+    <div className="rg" style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: 24 }}>
       {INDICADORS.map((ind, i) => (
         <div key={i} style={{
           padding: "28px 24px", background: "var(--paper-2)", borderRadius: 4,
@@ -789,9 +801,9 @@ const Indicadors = () => (
 
 const Sostenibilitat = () => (
   <Section id="sostenibilitat" eyebrow="Les tres sostenibilitats" n="08">
-    <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 0 }}>
+    <div className="rg" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 0 }}>
       {SOSTENIBILITAT.map((s, i) => (
-        <div key={i} style={{
+        <div key={i} className="sost-col" style={{
           padding: "0 36px 0 0",
           borderRight: i < 2 ? "1px solid var(--rule)" : "none",
           paddingLeft: i > 0 ? 36 : 0,
@@ -814,9 +826,9 @@ const Riscos = () => {
   const allOpen = PRINT;
   return (
     <Section id="riscos" eyebrow="Riscos identificats i mitigacions" n="09">
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1.6fr", gap: 80 }}>
+      <div className="rg" style={{ display: "grid", gridTemplateColumns: "1fr 1.6fr", gap: 80 }}>
         <div>
-          <h2 className="serif" style={{ fontSize: 56, lineHeight: 1.02, margin: "0 0 20px" }}>
+          <h2 className="serif h-big" style={{ fontSize: 56, lineHeight: 1.02, margin: "0 0 20px" }}>
             Què pot fallar,<br/>i què hi farem.
           </h2>
           <p style={{ color: "var(--ink-2)", maxWidth: 380 }}>
@@ -865,15 +877,15 @@ const Riscos = () => {
 
 const Diferenciadors = () => (
   <Section id="diferent" eyebrow="Què el fa diferent" n="10">
-    <h2 className="serif" style={{ fontSize: 64, lineHeight: 1.02, margin: "0 0 16px", maxWidth: 900 }}>
+    <h2 className="serif h-big" style={{ fontSize: 64, lineHeight: 1.02, margin: "0 0 16px", maxWidth: 900 }}>
       No és FCT. No és ABP amb client fictici.
     </h2>
     <p style={{ color: "var(--ink-2)", maxWidth: 720, fontSize: 18, marginBottom: 64 }}>
       Quatre punts on Barri Lab es separa del que ja existeix al centre.
     </p>
-    <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 0 }}>
+    <div className="rg" style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 0 }}>
       {DIFF.map((d, i) => (
-        <div key={i} style={{
+        <div key={i} className="diff-cell" style={{
           padding: "40px 40px 40px 0",
           borderTop: "1px solid var(--rule)",
           borderRight: (i % 2 === 0) ? "1px solid var(--rule)" : "none",
@@ -896,15 +908,15 @@ const Diferenciadors = () => (
    ────────────────────────────────────────────────────────────── */
 
 const Closing = () => (
-  <section id="contacte" style={{
+  <section id="contacte" className="closing-pad" style={{
     padding: "140px 0 120px", background: "var(--clay)", color: "var(--paper)",
     borderTop: "1px solid var(--rule)",
   }}>
-    <div style={{ maxWidth: 1200, margin: "0 auto", padding: "0 48px" }}>
+    <div className="sec-pad" style={{ maxWidth: 1200, margin: "0 auto", padding: "0 48px" }}>
       <div className="mono" style={{ marginBottom: 56, opacity: 0.85, display: "flex", justifyContent: "space-between" }}>
         <span>Conclusió</span><span>§ 11</span>
       </div>
-      <h2 className="serif" style={{
+      <h2 className="serif closing-title" style={{
         fontSize: "clamp(56px, 8vw, 132px)", lineHeight: 0.98, margin: "0 0 48px",
         letterSpacing: "-0.02em", maxWidth: 1100,
       }}>
@@ -915,7 +927,7 @@ const Closing = () => (
         Cost econòmic pràcticament nul. Impacte social directe sobre el comerç de proximitat. Prototipable en un sol trimestre. Implementable al centre durant el curs vinent.
       </p>
 
-      <div style={{ display: "flex", gap: 16, marginBottom: 96, flexWrap: "wrap" }}>
+      <div className="closing-cta" style={{ display: "flex", gap: 16, marginBottom: 96, flexWrap: "wrap" }}>
         <a href="Apuntar-se com a comerç.html" style={{
           background: "var(--ink)", color: "var(--paper)", padding: "18px 28px",
           textDecoration: "none", borderRadius: 999, fontSize: 15,
@@ -926,7 +938,7 @@ const Closing = () => (
         }} className="mono">Descarregar la Fitxa 3 (PDF)</a>
       </div>
 
-      <div style={{
+      <div className="closing-foot" style={{
         paddingTop: 32, borderTop: "1px solid oklch(0.55 0.14 45)",
         display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 32, fontSize: 13,
       }}>
