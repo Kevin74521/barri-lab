@@ -144,12 +144,6 @@ const COMERCOS_TIPUS = [
   },
 ];
 
-const SOSTENIBILITAT = [
-  { k: "Ambiental", body: "Lliuraments digitals, zero impressions innecessàries, desplaçaments a peu dins del barri." },
-  { k: "Social",    body: "Reforça el comerç de proximitat, integra l'alumnat nouvingut (català i castellà en context real), millora la imatge del centre al barri." },
-  { k: "Econòmica", body: "Cost zero per al centre. Win-win: el comerç rep ajuda professional gratuïta, l'alumnat suma experiència real al CV." },
-];
-
 /* ──────────────────────────────────────────────────────────────
    UI Primitives
    ────────────────────────────────────────────────────────────── */
@@ -796,28 +790,6 @@ const Indicadors = () => (
 );
 
 /* ──────────────────────────────────────────────────────────────
-   SOSTENIBILITAT
-   ────────────────────────────────────────────────────────────── */
-
-const Sostenibilitat = () => (
-  <Section id="sostenibilitat" eyebrow="Les tres sostenibilitats" n="08">
-    <div className="rg" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 0 }}>
-      {SOSTENIBILITAT.map((s, i) => (
-        <div key={i} className="sost-col" style={{
-          padding: "0 36px 0 0",
-          borderRight: i < 2 ? "1px solid var(--rule)" : "none",
-          paddingLeft: i > 0 ? 36 : 0,
-        }}>
-          <div className="mono" style={{ color: "var(--clay)", marginBottom: 16 }}>0{i+1}</div>
-          <div className="serif" style={{ fontSize: 56, lineHeight: 1, marginBottom: 28, letterSpacing: "-0.015em" }}>{s.k}</div>
-          <div style={{ color: "var(--ink-2)", fontSize: 17, lineHeight: 1.55 }}>{s.body}</div>
-        </div>
-      ))}
-    </div>
-  </Section>
-);
-
-/* ──────────────────────────────────────────────────────────────
    RISCOS — accordion
    ────────────────────────────────────────────────────────────── */
 
@@ -978,7 +950,6 @@ const App = () => (
     <Usuaris />
     <Gamificacio />
     <Indicadors />
-    <Sostenibilitat />
     <Riscos />
     <Diferenciadors />
     <Closing />
